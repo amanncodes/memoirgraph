@@ -1,0 +1,9 @@
+.venv/
+.env
+data/
+*.pdf
+*.epub
+*.duckdb
+node_modules/
+__pycache__/
+*.ipynb
