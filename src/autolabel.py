@@ -46,17 +46,22 @@ def ask(model, text):
 
 
 def clean(draft, text):
-    """Drop mentions that aren't on the page and relations with unknown ends."""
+    """Drop bad mentions and relations, and capitalise lowercase names."""
+    def fix(name):
+        return name.title() if name.islower() else name
+
     entities = []
     for e in draft["entities"]:
+        e["name"] = fix(e["name"])
         e["mentions"] = [m for m in dict.fromkeys(e["mentions"]) if m and m in text]
         if e["mentions"]:
             entities.append(e)
     names = {e["name"] for e in entities}
-    relations = [r for r in draft["relations"]
+    relations = [{**r, "source": fix(r["source"]), "target": fix(r["target"])}
+                 for r in draft["relations"]]
+    relations = [r for r in relations
                  if r["source"] in names and r["target"] in names]
     return entities, relations
-
 
 def main(model):
     for path in sorted((GOLD / "tune").glob("*.json")):
