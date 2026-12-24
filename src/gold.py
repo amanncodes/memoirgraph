@@ -1,10 +1,12 @@
-"""Make blank label files (make FIRST LAST) and validate them (check)."""
+"""Make blank label files (make FIRST LAST), re-extract text (refresh), validate (check)."""
 import json
 import random
 import sys
 from pathlib import Path
 
 import pymupdf
+
+from pdftext import page_text as raw_text
 
 PDF = Path("data/book.pdf")
 GOLD = Path("data/gold")
@@ -14,7 +16,7 @@ RELATIONS = {"family_of", "worked_with", "met", "born_in", "lived_in",
 
 
 def page_text(page):
-    return " ".join(page.get_text(sort=True).split())
+    return " ".join(raw_text(page).split())
 
 
 def make(first, last, n_tune=30, n_test=20):
@@ -32,6 +34,16 @@ def make(first, last, n_tune=30, n_test=20):
             blank = {"page": p, "done": False, "entities": [], "relations": []}
             (folder / f"page_{p:03}.json").write_text(json.dumps(blank, indent=2), encoding="utf-8")
     print(f"{n_tune} tune and {n_test} test pages in {GOLD}")
+
+
+def refresh():
+    """Re-extract the .txt files. Labels are left alone."""
+    doc = pymupdf.open(PDF)
+    for path in sorted(GOLD.glob("*/*.txt")):
+        new = page_text(doc[int(path.stem.split("_")[1]) - 1])
+        if new != path.read_text(encoding="utf-8"):
+            path.write_text(new, encoding="utf-8")
+            print(f"changed: {path}")
 
 
 def check():
@@ -65,7 +77,9 @@ def check():
 if __name__ == "__main__":
     if sys.argv[1:2] == ["make"] and len(sys.argv) == 4:
         make(int(sys.argv[2]), int(sys.argv[3]))
+    elif sys.argv[1:] == ["refresh"]:
+        refresh()
     elif sys.argv[1:] == ["check"]:
         check()
     else:
-        sys.exit("usage: gold.py make FIRST_PAGE LAST_PAGE | gold.py check")
+        sys.exit("usage: gold.py make FIRST_PAGE LAST_PAGE | gold.py refresh | gold.py check")
