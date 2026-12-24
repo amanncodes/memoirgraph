@@ -1,0 +1,29 @@
+source,target,relation,weight,page,evidence
+person_1,place_0,lived_in,1,138,Made-up sentence: Asha Verma and Rivertown.
+person_2,place_0,lived_in,2,130,Made-up sentence: Kabir Sen and Rivertown.
+person_3,place_0,lived_in,2,18,Made-up sentence: Meera Das and Rivertown.
+event_4,place_0,happened_in,1,145,Made-up sentence: School opening and Rivertown.
+person_1,event_4,attended,5,148,Made-up sentence: Asha Verma and School opening.
+person_3,event_4,attended,1,102,Made-up sentence: Meera Das and School opening.
+event_5,place_0,happened_in,3,35,Made-up sentence: Flood of 1971 and Rivertown.
+person_2,event_5,attended,1,139,Made-up sentence: Kabir Sen and Flood of 1971.
+person_1,event_5,attended,3,147,Made-up sentence: Asha Verma and Flood of 1971.
+person_7,place_6,lived_in,3,49,Made-up sentence: Rohan Iyer and Hillford.
+person_8,place_6,lived_in,1,145,Made-up sentence: Nila Bose and Hillford.
+event_9,place_6,happened_in,4,137,Made-up sentence: Wedding and Hillford.
+person_8,event_9,attended,4,150,Made-up sentence: Nila Bose and Wedding.
+person_7,event_9,attended,3,93,Made-up sentence: Rohan Iyer and Wedding.
+event_10,place_6,happened_in,2,200,Made-up sentence: Town election and Hillford.
+person_7,event_10,attended,4,135,Made-up sentence: Rohan Iyer and Town election.
+person_8,event_10,attended,4,88,Made-up sentence: Nila Bose and Town election.
+person_12,place_11,lived_in,3,194,Made-up sentence: Dev Malhotra and Port Lark.
+person_13,place_11,lived_in,1,11,Made-up sentence: Sara Thomas and Port Lark.
+person_14,place_11,lived_in,3,81,Made-up sentence: Imran Ali and Port Lark.
+event_15,place_11,happened_in,4,149,Made-up sentence: Dock strike and Port Lark.
+person_12,event_15,attended,4,70,Made-up sentence: Dev Malhotra and Dock strike.
+person_14,event_15,attended,1,179,Made-up sentence: Imran Ali and Dock strike.
+event_16,place_11,happened_in,5,166,Made-up sentence: Book launch and Port Lark.
+person_14,event_16,attended,4,73,Made-up sentence: Imran Ali and Book launch.
+person_13,event_16,attended,3,172,Made-up sentence: Sara Thomas and Book launch.
+person_2,person_7,friend_of,4,6,Made-up sentence: Kabir Sen and Rohan Iyer.
+person_8,person_12,friend_of,2,91,Made-up sentence: Nila Bose and Dev Malhotra.

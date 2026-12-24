@@ -1,0 +1,18 @@
+id,label,layer,x,y,z
+place_0,Rivertown,place,-25,-49,0
+person_1,Asha Verma,person,21,-60,150
+person_2,Kabir Sen,person,-19,-62,150
+person_3,Meera Das,person,-65,-9,150
+event_4,School opening,event,-57,-11,300
+event_5,Flood of 1971,event,67,-63,300
+place_6,Hillford,place,308,25,0
+person_7,Rohan Iyer,person,244,10,150
+person_8,Nila Bose,person,244,30,150
+event_9,Wedding,event,317,-1,300
+event_10,Town election,event,265,-45,300
+place_11,Port Lark,place,120,327,0
+person_12,Dev Malhotra,person,97,249,150
+person_13,Sara Thomas,person,101,258,150
+person_14,Imran Ali,person,187,270,150
+event_15,Dock strike,event,177,273,300
+event_16,Book launch,event,88,288,300
