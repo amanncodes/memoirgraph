@@ -1,18 +1,31 @@
 """Make blank label files (make FIRST LAST), re-extract text (refresh), validate (check)."""
+
 import json
+import logging
 import random
 import sys
 from pathlib import Path
 
 import pymupdf
 
+import log as logsetup
 from pdftext import page_text as raw_text
 
 PDF = Path("data/book.pdf")
 GOLD = Path("data/gold")
 TYPES = {"person", "place", "event"}
-RELATIONS = {"family_of", "worked_with", "met", "born_in", "lived_in",
-             "visited", "participated_in", "happened_in"}
+RELATIONS = {
+    "family_of",
+    "worked_with",
+    "met",
+    "born_in",
+    "lived_in",
+    "visited",
+    "participated_in",
+    "happened_in",
+}
+
+log = logging.getLogger("gold")
 
 
 def page_text(page):
@@ -33,7 +46,7 @@ def make(first, last, n_tune=30, n_test=20):
             (folder / f"page_{p:03}.txt").write_text(page_text(doc[p - 1]), encoding="utf-8")
             blank = {"page": p, "done": False, "entities": [], "relations": []}
             (folder / f"page_{p:03}.json").write_text(json.dumps(blank, indent=2), encoding="utf-8")
-    print(f"{n_tune} tune and {n_test} test pages in {GOLD}")
+    log.info("%d tune and %d test pages in %s", n_tune, n_test, GOLD)
 
 
 def refresh():
@@ -43,7 +56,7 @@ def refresh():
         new = page_text(doc[int(path.stem.split("_")[1]) - 1])
         if new != path.read_text(encoding="utf-8"):
             path.write_text(new, encoding="utf-8")
-            print(f"changed: {path}")
+            log.info("changed: %s", path)
 
 
 def check():
@@ -63,18 +76,23 @@ def check():
             for r in d["relations"]:
                 if r["relation"] not in RELATIONS:
                     bad.append(f"unknown relation {r['relation']}")
-                bad += [f"'{r[k]}' is not a listed entity"
-                        for k in ("source", "target") if r[k] not in names]
+                bad += [
+                    f"'{r[k]}' is not a listed entity"
+                    for k in ("source", "target")
+                    if r[k] not in names
+                ]
             done += bool(d["done"])
         except (ValueError, KeyError, TypeError) as err:
             bad = [f"broken file: {err!r}"]
         for b in bad:
-            print(f"{path}: {b}")
+            # printed only: problems can quote names from the book
+            print(f"{path}: {b}")  # noqa: T201
         errors += len(bad)
-    print(f"{done} pages marked done, {errors} problems")
+    log.info("%d pages marked done, %d problems", done, errors)
 
 
 if __name__ == "__main__":
+    logsetup.setup()
     if sys.argv[1:2] == ["make"] and len(sys.argv) == 4:
         make(int(sys.argv[2]), int(sys.argv[3]))
     elif sys.argv[1:] == ["refresh"]:
